@@ -33,6 +33,9 @@ dontaudit surfaceflinger firmware_file:dir search;
 dontaudit surfaceflinger kernel:system module_request;
 
 allow surfaceflinger vendor_sysfs_graphics:file rw_file_perms;
+# DAL reads the Oplus HBM state under /sys/kernel/oplus_display.  The file
+# rule above is insufficient because SELinux also requires directory search.
+r_dir_file(surfaceflinger, vendor_sysfs_graphics)
 
 get_prop(surfaceflinger, vendor_gralloc_prop)
 get_prop(surfaceflinger, vendor_display_prop)
